@@ -123,7 +123,7 @@ img{max-width:100%;display:block}
 /* ====== polaroids ====== */
 .polas{background:linear-gradient(180deg,var(--cream),#F1E5D3);text-align:center}
 .polas__strip{display:flex;flex-wrap:wrap;justify-content:center;gap:26px 16px;margin-top:30px}
-.pola{position:relative;width:min(62vw,206px);padding:10px 10px 14px;background:#FFFDF8;border-radius:3px;box-shadow:0 20px 32px -20px rgba(72,18,28,.5);transform:rotate(var(--tilt,-2deg)) translateY(18px) scale(.94);opacity:0;transition:transform .85s cubic-bezier(.2,.8,.2,1),opacity .55s ease}
+.pola{position:relative;width:calc(50% - 8px);max-width:200px;padding:10px 10px 14px;background:#FFFDF8;border-radius:3px;box-shadow:0 20px 32px -20px rgba(72,18,28,.5);transform:rotate(var(--tilt,-2deg)) translateY(18px) scale(.94);opacity:0;transition:transform .85s cubic-bezier(.2,.8,.2,1),opacity .55s ease}
 .pola.in{opacity:1;transform:rotate(var(--tilt,-2deg)) translateY(0) scale(1)}
 .pola__tape{position:absolute;top:-9px;left:50%;width:62px;height:19px;transform:translateX(-50%) rotate(-2deg);background:rgba(213,191,161,.7);box-shadow:0 1px 2px rgba(72,18,28,.15)}
 .pola__img{width:100%;aspect-ratio:4/5;object-fit:cover;background:var(--beige);border-radius:2px}
@@ -230,7 +230,8 @@ img{max-width:100%;display:block}
   .cake__stage{width:min(100%,404px)}
   .cake__done{font-size:42px}
   /* polaroids */
-  .pola{width:196px}
+  .polas .wrap{width:min(100%,740px)}
+  .pola{width:calc(33.333% - 11px);max-width:214px}
   /* reasons */
   .deck{width:424px;height:430px;margin-top:34px}
   .deck__text{font-size:29px}
