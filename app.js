@@ -13,7 +13,11 @@
 
   // Add photos here: { src: 'assets/photos/1.jpg', caption: 'my favourite notification' }
   // The polaroid section stays hidden until at least one photo is listed.
-  var PHOTOS = [];
+  var PHOTOS = [
+    { src: 'assets/photos/her-1.jpg', caption: 'my minuuu ♡' },
+    { src: 'assets/photos/her-2.jpg', caption: "so pyari it's unfair" },
+    { src: 'assets/photos/heart.jpg', caption: 'the heart we made' }
+  ];
 
   var REASONS = [
     "you've been the most perfect girl to me — and i don't say that lightly.",
