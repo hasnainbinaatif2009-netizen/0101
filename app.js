@@ -7,40 +7,16 @@
 
   /* ================= CONFIG ================= */
   var PASSCODE = '2304';
-  var IG_URL = 'https://instagram.com/freakyehasnain';
-  var YT_ID = 'OlNwUcYHVaw'; // Behkana — Ali Tariq & Harshdeep Kaur (official audio, embeddable)
+  var YT_ID = 'OlNwUcYHVaw'; // Behkana — Ali Tariq & Harshdeep Kaur (official audio)
   var YT_URL = 'https://www.youtube.com/watch?v=' + YT_ID;
 
-  // Add photos here: { src: 'assets/photos/1.jpg', caption: 'my favourite notification' }
-  // The polaroid section stays hidden until at least one photo is listed.
+  // Photos, shown one at a time. The section stays hidden until at least one is listed.
   var PHOTOS = [
-    { src: 'assets/photos/her-1.jpg', caption: 'my minuuu ♡' },
-    { src: 'assets/photos/her-2.jpg', caption: "so pyari it's unfair" },
-    { src: 'assets/photos/heart.jpg', caption: 'the heart we made' }
+    { src: 'assets/photos/her-1.jpg', caption: 'itni haseen bchi' },
+    { src: 'assets/photos/her-2.jpg', caption: 'meri jaan <3' }
   ];
 
-  var REASONS = [
-    "you've been the most perfect girl to me — and i don't say that lightly.",
-    "you're so pyari it's honestly unfair.",
-    "one text from you fixes my whole mood.",
-    "the way you laugh at my dumb jokes. even the bad ones.",
-    "you listen to me ramble and never make me feel silly.",
-    "your voice — even through a screen, it's my favourite sound.",
-    "how you remember the little things i mention once.",
-    "you're soft and strong at the same time, and it amazes me.",
-    "how a 'good morning' from you feels like a warm hug.",
-    "you're patient with me, even when i'm a lot.",
-    "the way you believe in me when i doubt myself.",
-    "your almost-laugh when you're trying to stay mad at me.",
-    "how you say my name, even in a voice note.",
-    "you make the distance feel a little smaller every single day.",
-    "you're effortlessly stunning and you don't even try.",
-    "how you forgive me when i mess up — and i do mess up.",
-    "how safe my whole heart feels with you.",
-    "because forever with you still doesn't feel long enough."
-  ];
-
-  /* ================= CONFETTI ================= */
+  /* ================= CONFETTI (candles only) ================= */
   var fx = $('#fx');
   var ctx = fx.getContext('2d');
   var parts = [];
@@ -76,7 +52,7 @@
       w: 7 + Math.random() * 8, h: 5 + Math.random() * 6,
       rot: Math.random() * Math.PI * 2, vr: (Math.random() - 0.5) * 0.22,
       color: COLORS[(Math.random() * COLORS.length) | 0],
-      shape: Math.random() < 0.24 ? 'heart' : 'petal',
+      shape: Math.random() < 0.28 ? 'heart' : 'petal',
       life: 0, ttl: o.ttl || (90 + Math.random() * 70),
       sway: Math.random() * Math.PI * 2
     };
@@ -86,17 +62,6 @@
     if (reduceMotion) return;
     count = count || 36; power = power || 1;
     for (var i = 0; i < count; i++) parts.push(makeParticle(x, y, { speed: (3 + Math.random() * 7) * power, spread: Math.PI * 0.95 }));
-    run();
-  }
-
-  function rain(count) {
-    if (reduceMotion) return;
-    count = count || 70;
-    for (var i = 0; i < count; i++) {
-      var p = makeParticle(Math.random() * window.innerWidth, -20 - Math.random() * window.innerHeight * 0.35, { ang: Math.PI / 2, spread: 0.5, speed: 2, g: 0.015, ttl: 240 + Math.random() * 140 });
-      p.vx = (Math.random() - 0.5) * 1.4;
-      parts.push(p);
-    }
     run();
   }
 
@@ -123,6 +88,15 @@
     ctx.globalAlpha = 1;
     if (parts.length) raf = requestAnimationFrame(tick);
     else { raf = 0; ctx.clearRect(0, 0, window.innerWidth, window.innerHeight); }
+  }
+
+  /* ================= FLASH ================= */
+  var flashEl = $('#flash');
+  function showFlash() {
+    if (!flashEl || reduceMotion) return;
+    flashEl.classList.remove('go');
+    void flashEl.offsetWidth;
+    flashEl.classList.add('go');
   }
 
   /* ================= MUSIC ================= */
@@ -155,8 +129,6 @@
     song.addEventListener('error', function () { songFailed = true; updateMusicUI(); });
   }
   musicBtn.addEventListener('click', toggleMusic);
-
-  function startMusicFromGesture() { playSong(); }
 
   function showMusic() {
     musicBtn.hidden = false;
@@ -204,13 +176,12 @@
     unlocked = true;
     lockMsg.textContent = '';
     pin.classList.add('good');
-    burst(window.innerWidth / 2, window.innerHeight * 0.36, 52, 1.05);
+    burst(window.innerWidth / 2, window.innerHeight * 0.36, 48, 1.05);
     setTimeout(function () {
       lock.classList.add('lock--out');
       main.hidden = false;
       window.scrollTo(0, 0);
       initReveal();
-      makePetals();
       setTimeout(function () { lock.hidden = true; }, 850);
     }, 280);
   }
@@ -244,27 +215,18 @@
     els.forEach(function (e) { io.observe(e); });
   }
 
-  /* ================= PETALS ================= */
-  function makePetals() {
-    var host = $('#petals');
-    if (!host || reduceMotion) return;
-    var cols = ['#8F3442', '#B45A63', '#D5BFA1', '#E9D9C2', '#C98A8F'];
-    for (var i = 0; i < 16; i++) {
-      var p = document.createElement('span');
-      p.className = 'petal' + (i % 4 === 0 ? ' petal--heart' : '');
-      var s = 0.6 + Math.random() * 0.9;
-      p.style.left = (Math.random() * 100).toFixed(1) + '%';
-      p.style.background = cols[i % cols.length];
-      p.style.opacity = (0.22 + Math.random() * 0.4).toFixed(2);
-      p.style.width = (14 * s).toFixed(1) + 'px';
-      p.style.height = (11 * s).toFixed(1) + 'px';
-      p.style.animationDuration = (9 + Math.random() * 9).toFixed(1) + 's';
-      p.style.animationDelay = (-Math.random() * 16).toFixed(1) + 's';
-      p.style.setProperty('--drift', (Math.random() * 120 - 60).toFixed(0) + 'px');
-      p.style.setProperty('--spin', (180 + Math.random() * 360).toFixed(0) + 'deg');
-      host.appendChild(p);
-    }
-  }
+  /* ================= THE HEART WE MADE ================= */
+  (function initHeart() {
+    var sec = $('#heart');
+    if (!sec) return;
+    if (reduceMotion || !('IntersectionObserver' in window)) { sec.classList.add('heart--draw'); return; }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { sec.classList.add('heart--draw'); io.disconnect(); }
+      });
+    }, { threshold: 0.4 });
+    io.observe(sec);
+  })();
 
   /* ================= ENVELOPE ================= */
   var envBtn = $('#envBtn');
@@ -275,15 +237,100 @@
     envOpened = true;
     envBtn.classList.add('open');
     envTap.classList.add('gone');
-    startMusicFromGesture();
+    playSong();
     showMusic();
     var r = envBtn.getBoundingClientRect();
-    burst(r.left + r.width / 2, r.top + r.height * 0.42, 46, 1.05);
+    burst(r.left + r.width / 2, r.top + r.height * 0.42, 40, 1.05);
     setTimeout(function () {
-      var hero = $('#hero');
-      if (hero && hero.scrollIntoView) hero.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+      var heartSec = $('#heart');
+      if (heartSec && heartSec.scrollIntoView) heartSec.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
     }, 1150);
   });
+
+  /* ================= PHOTOS (one at a time) ================= */
+  (function initPhotos() {
+    var sec = $('#photos');
+    var btn = $('#shotBtn');
+    var img = $('#shotImg');
+    var cap = $('#shotCap');
+    var dotsHost = $('#dots');
+    var hint = $('#photoHint');
+    if (!sec || !btn || !img || !cap || !dotsHost || !PHOTOS.length) return;
+    sec.hidden = false;
+
+    var tilts = ['-2.4deg', '2.1deg', '-1.6deg'];
+    var i = 0;
+    var busy = false;
+
+    if (PHOTOS.length < 2) {
+      dotsHost.hidden = true;
+      if (hint) hint.hidden = true;
+    } else {
+      PHOTOS.forEach(function (p, n) {
+        var d = document.createElement('button');
+        d.type = 'button';
+        d.className = 'dot';
+        d.setAttribute('aria-label', 'Photo ' + (n + 1) + ' of ' + PHOTOS.length);
+        d.addEventListener('click', function () { if (n !== i) go(n); });
+        dotsHost.appendChild(d);
+      });
+    }
+    var dots = $$('button', dotsHost);
+
+    function paint() {
+      var p = PHOTOS[i];
+      img.src = p.src;
+      img.alt = p.caption || 'a photo for you';
+      cap.textContent = p.caption || '';
+      btn.style.setProperty('--tilt', tilts[i % tilts.length]);
+      dots.forEach(function (d, n) {
+        d.classList.toggle('on', n === i);
+        if (n === i) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current');
+      });
+      if (hint && PHOTOS.length > 1) {
+        hint.textContent = i === PHOTOS.length - 1 ? 'tap to see them again ♡' : 'tap for the next one ♡';
+      }
+      btn.setAttribute('aria-label', (p.caption ? p.caption + ' — ' : '') + 'photo ' + (i + 1) + ' of ' + PHOTOS.length + (PHOTOS.length > 1 ? '. Tap for the next one.' : ''));
+    }
+
+    function go(n) {
+      if (busy) return;
+      busy = true;
+      btn.classList.add('is-out');
+      showFlash();
+      setTimeout(function () {
+        i = ((n % PHOTOS.length) + PHOTOS.length) % PHOTOS.length;
+        paint();
+        requestAnimationFrame(function () {
+          requestAnimationFrame(function () {
+            btn.classList.remove('is-out');
+            busy = false;
+          });
+        });
+      }, 170);
+    }
+
+    btn.addEventListener('click', function () { if (PHOTOS.length > 1) go(i + 1); });
+
+    paint();
+    btn.classList.add('is-out');
+
+    function firstShow() {
+      if (reduceMotion) { btn.classList.remove('is-out'); return; }
+      showFlash();
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () { btn.classList.remove('is-out'); });
+      });
+    }
+
+    if (reduceMotion || !('IntersectionObserver' in window)) { btn.classList.remove('is-out'); return; }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { firstShow(); io.disconnect(); }
+      });
+    }, { threshold: 0.3 });
+    io.observe(sec);
+  })();
 
   /* ================= CAKE ================= */
   var blown = 0;
@@ -312,141 +359,4 @@
       }, 380);
     }
   }
-
-  /* ================= POLAROIDS ================= */
-  (function initPolaroids() {
-    var sec = $('#polaroids');
-    var strip = $('#polasStrip');
-    if (!sec || !strip || !PHOTOS.length) return;
-    sec.hidden = false;
-    PHOTOS.forEach(function (p, i) {
-      var fig = document.createElement('figure');
-      fig.className = 'pola';
-      fig.style.setProperty('--tilt', [-3, 2, -1.5, 2.5][i % 4] + 'deg');
-      var tape = document.createElement('span');
-      tape.className = 'pola__tape'; tape.setAttribute('aria-hidden', 'true');
-      var img = document.createElement('img');
-      img.className = 'pola__img'; img.src = p.src; img.alt = p.caption || 'a memory of us'; img.loading = 'lazy';
-      img.addEventListener('error', function () { fig.remove(); });
-      var cap = document.createElement('figcaption');
-      cap.className = 'pola__cap'; cap.textContent = p.caption || '';
-      fig.appendChild(tape); fig.appendChild(img); fig.appendChild(cap);
-      strip.appendChild(fig);
-    });
-
-    function showFlash() {
-      if (reduceMotion) return;
-      var f = document.createElement('div');
-      f.className = 'flashfx';
-      document.body.appendChild(f);
-      requestAnimationFrame(function () { f.classList.add('go'); });
-      setTimeout(function () { f.remove(); }, 1000);
-    }
-
-    var fired = false;
-    function revealPolas() {
-      if (fired) return; fired = true;
-      showFlash();
-      $$('.pola', strip).forEach(function (el, i) {
-        setTimeout(function () { el.classList.add('in'); }, 160 + i * 150);
-      });
-    }
-    if (reduceMotion || !('IntersectionObserver' in window)) { $$('.pola', strip).forEach(function (el) { el.classList.add('in'); }); return; }
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) { if (en.isIntersecting) { revealPolas(); io.disconnect(); } });
-    }, { threshold: 0.25 });
-    io.observe(sec);
-  })();
-
-  /* ================= 18 THINGS DECK ================= */
-  var deck = $('#deck');
-  var deckEnd = $('#deckEnd');
-  var counter = $('#deckCounter');
-  var againBtn = $('#deckAgain');
-  var idx = 0, busy = false;
-  var cards = []; // [top, second, third]
-
-  function makeCard(j) {
-    var el = document.createElement('div');
-    el.className = 'deck__card';
-    el.setAttribute('role', 'button');
-    el.setAttribute('tabindex', '-1');
-    el.setAttribute('aria-label', 'Reason ' + (j + 1) + ' of ' + REASONS.length);
-    el.innerHTML =
-      '<span class="deck__num">№ ' + String(j + 1).padStart(2, '0') + '</span>' +
-      '<span class="deck__heart" aria-hidden="true">♡</span>' +
-      '<p class="deck__text"></p>' +
-      '<span class="deck__hint" aria-hidden="true">tap for the next one</span>';
-    el.querySelector('.deck__text').textContent = REASONS[j];
-    el.addEventListener('click', onCardClick);
-    el.addEventListener('keydown', function (e) {
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onCardClick(); }
-    });
-    return el;
-  }
-
-  function onCardClick() {
-    if (busy || !cards.length) return;
-    var top = cards[0];
-    if (top.dataset.pos !== '0') return;
-    busy = true;
-    top.classList.add('leaving');
-    top.style.pointerEvents = 'none';
-    setTimeout(function () {
-      top.remove();
-      cards.shift();
-      idx++;
-      layoutCard(0, true);
-      cards.forEach(function (c, i) { layoutCard(i, i === 0); });
-      // bring in a new card at the bottom of the deck
-      var nextJ = idx + cards.length;
-      if (nextJ < REASONS.length) {
-        var nc = makeCard(nextJ);
-        nc.dataset.pos = String(cards.length);
-        deck.insertBefore(nc, deck.firstChild);
-        cards.push(nc);
-        layoutCard(cards.length - 1, cards.length - 1 === 0);
-      }
-      if (idx >= REASONS.length) showEnd();
-      else counter.textContent = String(idx + 1).padStart(2, '0') + ' / ' + REASONS.length;
-      busy = false;
-    }, 400);
-  }
-
-  function layoutCard(i, isTop) {
-    var c = cards[i];
-    if (!c) return;
-    c.dataset.pos = String(i);
-    c.setAttribute('tabindex', isTop ? '0' : '-1');
-    if (isTop) c.setAttribute('aria-label', 'Reason ' + (idx + 1) + ' of ' + REASONS.length + '. Tap for the next one.');
-  }
-
-  function showEnd() {
-    deckEnd.hidden = false;
-    counter.hidden = true;
-    burst(window.innerWidth / 2, window.innerHeight * 0.5, 40, 0.9);
-  }
-
-  function resetDeck() {
-    cards.forEach(function (c) { c.remove(); });
-    cards = []; idx = 0; busy = false;
-    deckEnd.hidden = true; counter.hidden = false;
-    for (var j = 2; j >= 0 && j < REASONS.length; j--) {
-      var el = makeCard(j);
-      el.dataset.pos = String(j);
-      deck.insertBefore(el, deck.firstChild);
-      cards[j] = el;
-    }
-    layoutCard(0, true);
-    counter.textContent = '01 / ' + String(REASONS.length).padStart(2, '0');
-  }
-
-  againBtn.addEventListener('click', resetDeck);
-  resetDeck();
-
-  /* ================= FINALE ================= */
-  var petalsBtn = $('#petalsBtn');
-  if (petalsBtn) petalsBtn.addEventListener('click', function () {
-    rain(80);
-  });
 })();
