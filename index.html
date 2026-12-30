@@ -15,7 +15,9 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <div class="grain" aria-hidden="true"></div>
   <canvas id="fx" aria-hidden="true"></canvas>
+  <div class="flashfx" id="flash" aria-hidden="true"></div>
   <audio id="song" src="assets/behkana.mp3" preload="auto" loop></audio>
 
   <!-- ============ LOCK ============ -->
@@ -25,8 +27,7 @@
         <span>M</span>
         <svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.8-9.2C.6 8.2 2.6 4.6 6.1 4.6c2 0 3.6 1.1 4.4 2.6h3c.8-1.5 2.4-2.6 4.4-2.6 3.5 0 5.5 3.6 3.9 7.2C19.5 16.4 12 21 12 21z"/></svg>
       </div>
-      <p class="script lock__for">for my minuuu</p>
-      <h1 class="lock__title">Minal, it's for you</h1>
+      <h1 class="lock__for"><span>for my</span><em>minuuu</em></h1>
       <p class="lock__sub">enter our little code to open it</p>
 
       <div class="pin" id="pin" aria-hidden="true">
@@ -56,10 +57,9 @@
   <main id="main" hidden>
 
     <!-- ENVELOPE -->
-    <section id="envelope" class="env sec">
+    <section id="envelope" class="env">
       <div class="env__wrap">
-        <p class="eyebrow reveal">a letter for you</p>
-        <button class="envbox reveal" id="envBtn" type="button" aria-label="Open the envelope">
+        <button class="envbox" id="envBtn" type="button" aria-label="Open the envelope">
           <span class="envbox__back"></span>
           <span class="envbox__letter">
             <span class="envbox__note script">for my minuuu</span>
@@ -70,124 +70,44 @@
           <span class="envbox__flap"></span>
           <span class="envbox__seal">M</span>
         </button>
-        <p class="env__tap script reveal" id="envTap">tap to open ♡</p>
+        <p class="env__tap script" id="envTap">tap to open ♡</p>
       </div>
     </section>
 
-    <!-- HERO -->
-    <section id="hero" class="hero sec">
-      <div class="petals" id="petals" aria-hidden="true"></div>
-      <div class="hero__arch reveal">
-        <div class="hero__eyebrow">
-          <p class="eyebrow hero__date"><i aria-hidden="true"></i>01 · 01<i aria-hidden="true"></i></p>
-          <p class="eyebrow hero__tag">the day the world got softer</p>
-        </div>
-        <p class="hero__script">happy 18th birthday</p>
-        <h1 class="hero__name">Minal</h1>
-        <div class="hero__rule" aria-hidden="true"><span></span>♡<span></span></div>
-        <p class="hero__line">eighteen looks so good on you,<br>but you already knew that.</p>
-      </div>
-      <div class="hero__scroll reveal" aria-hidden="true">
-        <span>scroll</span>
-        <i></i>
-      </div>
-    </section>
-
-    <!-- CAKE -->
-    <section id="cake" class="cake sec">
-      <div class="wrap">
-        <p class="eyebrow reveal">before anything else</p>
-        <h2 class="title reveal">make a wish, <em>minuuu</em></h2>
-        <p class="sub reveal" id="cakeHint">tap the candles to blow them out</p>
-
-        <div class="cake__stage reveal">
-          <svg class="cake__svg" viewBox="0 0 320 340" role="img" aria-label="Birthday cake with number candles 1 and 8">
-            <!-- plate -->
-            <ellipse cx="160" cy="306" rx="132" ry="16" fill="#E4D2B8"/>
-            <ellipse cx="160" cy="300" rx="124" ry="14" fill="#F7EEE0"/>
-            <!-- bottom tier -->
-            <rect x="52" y="214" width="216" height="86" rx="18" fill="#FBF1E2"/>
-            <rect x="52" y="214" width="216" height="22" rx="11" fill="#6E1F2B"/>
-            <circle cx="76" cy="236" r="11" fill="#6E1F2B"/><circle cx="108" cy="236" r="13" fill="#6E1F2B"/>
-            <circle cx="142" cy="236" r="11" fill="#6E1F2B"/><circle cx="178" cy="236" r="13" fill="#6E1F2B"/>
-            <circle cx="212" cy="236" r="11" fill="#6E1F2B"/><circle cx="244" cy="236" r="11" fill="#6E1F2B"/>
-            <!-- top tier -->
-            <rect x="88" y="136" width="144" height="86" rx="16" fill="#FFF8EC"/>
-            <rect x="88" y="136" width="144" height="20" rx="10" fill="#8F3442"/>
-            <circle cx="108" cy="156" r="10" fill="#8F3442"/><circle cx="136" cy="156" r="12" fill="#8F3442"/>
-            <circle cx="166" cy="156" r="10" fill="#8F3442"/><circle cx="196" cy="156" r="12" fill="#8F3442"/>
-            <circle cx="220" cy="156" r="9" fill="#8F3442"/>
-            <!-- sprinkles -->
-            <rect x="112" y="186" width="14" height="4" rx="2" fill="#D8C3A5" transform="rotate(-20 119 188)"/>
-            <rect x="142" y="206" width="14" height="4" rx="2" fill="#B45A63" transform="rotate(18 149 208)"/>
-            <rect x="180" y="190" width="14" height="4" rx="2" fill="#D8C3A5" transform="rotate(28 187 192)"/>
-            <rect x="200" y="208" width="14" height="4" rx="2" fill="#6E1F2B" transform="rotate(-14 207 210)"/>
-            <rect x="126" y="268" width="14" height="4" rx="2" fill="#B45A63" transform="rotate(12 133 270)"/>
-            <rect x="164" y="276" width="14" height="4" rx="2" fill="#D8C3A5" transform="rotate(-24 171 278)"/>
-            <rect x="206" y="264" width="14" height="4" rx="2" fill="#B45A63" transform="rotate(22 213 266)"/>
-
-            <!-- candle 1 -->
-            <g class="candle" id="candle1" tabindex="0" role="button" aria-label="Blow out candle 1">
-              <rect x="120" y="50" width="32" height="86" rx="10" fill="#FDF7ED" stroke="#6E1F2B" stroke-width="2.5"/>
-              <text x="136" y="110" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="48" fill="#6E1F2B">1</text>
-              <g class="flame" id="flame1">
-                <path d="M136 44 C148 30 144 14 136 4 C128 16 124 30 136 44Z" fill="#E9A23B"/>
-                <path d="M136 42 C142 34 140 24 136 17 C132 24 130 34 136 42Z" fill="#FFF3C4"/>
-              </g>
-              <g class="smoke" aria-hidden="true">
-                <path d="M136 42 q-10 -12 0 -22 q10 -10 0 -22 q-8 -10 2 -20" fill="none" stroke="#B9A48D" stroke-width="3" stroke-linecap="round"/>
-              </g>
-            </g>
-
-            <!-- candle 8 -->
-            <g class="candle" id="candle8" tabindex="0" role="button" aria-label="Blow out candle 8">
-              <rect x="168" y="50" width="32" height="86" rx="10" fill="#FDF7ED" stroke="#6E1F2B" stroke-width="2.5"/>
-              <text x="184" y="110" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="48" fill="#6E1F2B">8</text>
-              <g class="flame" id="flame8">
-                <path d="M184 44 C196 30 192 14 184 4 C176 16 172 30 184 44Z" fill="#E9A23B"/>
-                <path d="M184 42 C190 34 188 24 184 17 C180 24 178 34 184 42Z" fill="#FFF3C4"/>
-              </g>
-              <g class="smoke" aria-hidden="true">
-                <path d="M184 42 q10 -12 0 -22 q-10 -10 0 -22 q8 -10 -2 -20" fill="none" stroke="#B9A48D" stroke-width="3" stroke-linecap="round"/>
-              </g>
-            </g>
+    <!-- THE HEART WE MADE -->
+    <section id="heart" class="heart" aria-label="The heart we made">
+      <div class="heart__wrap">
+        <div class="heart__card">
+          <svg class="heart__svg" viewBox="0 0 900 1125" aria-hidden="true">
+            <path class="heart__stroke heart__stroke--blue" pathLength="1" d="M 450 932 C 368 800 115 555 98 415 C 98 322 142 186 258 186 C 345 186 420 300 431 378"/>
+            <path class="heart__stroke heart__stroke--red" pathLength="1" d="M 431 378 C 425 330 490 246 585 246 C 775 246 796 415 796 480 C 796 640 620 790 450 934"/>
           </svg>
         </div>
-        <p class="cake__done script" id="cakeDone" aria-live="polite"></p>
+        <p class="heart__cap script">the heart we made</p>
       </div>
     </section>
 
-    <!-- POLAROIDS (auto shown only if photos are added) -->
-    <section id="polaroids" class="polas sec" hidden>
-      <div class="wrap">
-        <p class="eyebrow reveal">evidence that distance is dumb</p>
-        <h2 class="title reveal"><em>you,</em> through my screen</h2>
-        <div class="polas__strip" id="polasStrip"></div>
-      </div>
+    <!-- A THING I REMEMBER -->
+    <section id="remember" class="remember" aria-label="Something I remember">
+      <p class="remember__note script reveal">remember how u told me that u were in 1st year when we talked and u were 18 and had an older sis. hehe. i still remember it behehehehe</p>
     </section>
 
-    <!-- 18 THINGS -->
-    <section id="reasons" class="reasons sec">
-      <div class="wrap">
-        <p class="eyebrow reveal">one for every year of you</p>
-        <h2 class="title reveal">18 things i <em>love</em> about&nbsp;you</h2>
-        <p class="sub reveal">tap the card <span aria-hidden="true">♡</span></p>
-
-        <div class="deck" id="deck">
-          <div class="deck__end" id="deckEnd" hidden>
-            <p class="deck__endbig">…and a million more.<br>happy birthday, my minuuu ♡</p>
-            <button class="btn btn--ghost" id="deckAgain" type="button">read them again</button>
-          </div>
-        </div>
-        <p class="deck__counter" id="deckCounter" aria-live="polite">01 / 18</p>
+    <!-- PHOTOS (one polaroid at a time) -->
+    <section id="photos" class="photos" hidden aria-label="Photos">
+      <div class="photos__stage" id="photoStage">
+        <button class="shot" id="shotBtn" type="button" aria-label="Next photo">
+          <span class="shot__tape" aria-hidden="true"></span>
+          <span class="shot__frame"><img class="shot__img" id="shotImg" alt=""></span>
+          <span class="shot__cap script" id="shotCap" aria-live="polite"></span>
+        </button>
       </div>
+      <div class="dots" id="dots" role="group" aria-label="Choose a photo"></div>
+      <p class="photos__hint script" id="photoHint" aria-hidden="true">tap for the next one ♡</p>
     </section>
 
     <!-- LETTER -->
-    <section id="letter" class="letter sec">
+    <section id="letter" class="letter" aria-label="A letter for you">
       <div class="wrap">
-        <p class="eyebrow reveal">from me, to you</p>
-        <h2 class="title reveal">a little <em>letter</em></h2>
         <div class="paper reveal">
           <p class="paper__dear script">Minal,</p>
           <p class="paper__body script">you have been the most perfect girl to me and i want u forever u are so pyari and like dude js marry me an shi.. hehehehehe</p>
@@ -197,17 +117,87 @@
       </div>
     </section>
 
-    <!-- FINALE -->
-    <section id="finale" class="finale sec">
+    <!-- MAKE A WISH -->
+    <section id="cake" class="cake" aria-label="Make a wish">
       <div class="wrap">
-        <p class="finale__big reveal">happy 18th birthday,<br><span>Minal</span> <svg class="finale__heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.8-9.2C.6 8.2 2.6 4.6 6.1 4.6c2 0 3.6 1.1 4.4 2.6h3c.8-1.5 2.4-2.6 4.4-2.6 3.5 0 5.5 3.6 3.9 7.2C19.5 16.4 12 21 12 21z"/></svg></p>
-        <p class="finale__line reveal">wherever you are, i'm right here — one message away.</p>
-        <div class="finale__btns reveal">
-          <a class="btn" href="https://instagram.com/freakyehasnain" target="_blank" rel="noopener">one DM away ♡</a>
-          <button class="btn btn--ghost" id="petalsBtn" type="button">throw petals ✨</button>
+        <h2 class="title reveal">make a wish,<br><em>minuuu</em></h2>
+        <p class="sub reveal" id="cakeHint">tap the candles to blow them out</p>
+
+        <div class="cake__stage reveal">
+          <svg class="cake__svg" viewBox="0 0 320 340" role="img" aria-label="A birthday cake with number candles 1 and 8">
+            <!-- shadow + plate -->
+            <ellipse cx="160" cy="318" rx="112" ry="11" fill="#6E1F2B" opacity=".1"/>
+            <ellipse cx="160" cy="304" rx="128" ry="16" fill="#FBF2E3" stroke="#6E1F2B" stroke-width="2.4"/>
+            <ellipse cx="160" cy="301" rx="112" ry="11" fill="#F4E7D4"/>
+            <!-- cake body -->
+            <path d="M80 168 L80 276 Q80 298 104 298 L216 298 Q240 298 240 276 L240 168 Z" fill="#FFFCF5" stroke="#6E1F2B" stroke-width="2.4" stroke-linejoin="round"/>
+            <!-- glaze drips -->
+            <g fill="#6E1F2B">
+              <rect x="88" y="162" width="20" height="40" rx="10"/>
+              <rect x="118" y="162" width="18" height="52" rx="9"/>
+              <rect x="150" y="162" width="22" height="36" rx="11"/>
+              <rect x="182" y="162" width="18" height="54" rx="9"/>
+              <rect x="212" y="162" width="20" height="42" rx="10"/>
+            </g>
+            <!-- top glaze -->
+            <ellipse cx="160" cy="168" rx="80" ry="15" fill="#7B2633" stroke="#6E1F2B" stroke-width="2.4"/>
+            <ellipse cx="160" cy="166" rx="64" ry="9" fill="none" stroke="#FFFFFF" stroke-opacity=".14" stroke-width="1.6"/>
+            <!-- sprinkles -->
+            <g stroke-linecap="round" stroke-width="3.2" fill="none">
+              <path d="M104 236 l8 -6" stroke="#B45A63"/>
+              <path d="M132 252 l-4 -9" stroke="#B9935A"/>
+              <path d="M160 240 l8 4" stroke="#B45A63"/>
+              <path d="M192 256 l7 -5" stroke="#B9935A"/>
+              <path d="M214 232 l-6 6" stroke="#B45A63"/>
+              <path d="M122 274 l8 3" stroke="#B9935A"/>
+              <path d="M186 278 l8 -4" stroke="#B45A63"/>
+            </g>
+
+            <!-- candle 1 -->
+            <g class="candle" id="candle1" tabindex="0" role="button" aria-label="Blow out candle 1">
+              <rect class="candle__hit" x="109" y="0" width="56" height="176"/>
+              <ellipse cx="137" cy="170" rx="18" ry="4.5" fill="#45111B" opacity=".25"/>
+              <rect x="121" y="54" width="32" height="116" rx="10" fill="#FFFDF8" stroke="#6E1F2B" stroke-width="2.4"/>
+              <line x1="137" y1="54" x2="137" y2="46" stroke="#45111B" stroke-width="2.4" stroke-linecap="round"/>
+              <text x="137" y="131" text-anchor="middle" font-family="Instrument Serif, Georgia, 'Times New Roman', serif" font-size="58" fill="#6E1F2B">1</text>
+              <g class="flame">
+                <path d="M137 44 C150 31 146 17 137 7 C128 17 124 31 137 44Z" fill="#E9A23B"/>
+                <path d="M137 41 C143 34 141 25 137 19 C133 25 131 34 137 41Z" fill="#FFF3C4"/>
+              </g>
+              <g class="smoke" aria-hidden="true">
+                <path d="M137 42 q-9 -11 0 -21 q9 -10 0 -21 q-7 -9 2 -18" fill="none" stroke="#B9A48D" stroke-width="3" stroke-linecap="round"/>
+              </g>
+            </g>
+
+            <!-- candle 8 -->
+            <g class="candle" id="candle8" tabindex="0" role="button" aria-label="Blow out candle 8">
+              <rect class="candle__hit" x="155" y="0" width="56" height="176"/>
+              <ellipse cx="183" cy="170" rx="18" ry="4.5" fill="#45111B" opacity=".25"/>
+              <rect x="167" y="54" width="32" height="116" rx="10" fill="#FFFDF8" stroke="#6E1F2B" stroke-width="2.4"/>
+              <line x1="183" y1="54" x2="183" y2="46" stroke="#45111B" stroke-width="2.4" stroke-linecap="round"/>
+              <text x="183" y="131" text-anchor="middle" font-family="Instrument Serif, Georgia, 'Times New Roman', serif" font-size="58" fill="#6E1F2B">8</text>
+              <g class="flame">
+                <path d="M183 44 C196 31 192 17 183 7 C174 17 170 31 183 44Z" fill="#E9A23B"/>
+                <path d="M183 41 C189 34 187 25 183 19 C179 25 177 34 183 41Z" fill="#FFF3C4"/>
+              </g>
+              <g class="smoke" aria-hidden="true">
+                <path d="M183 42 q9 -11 0 -21 q-9 -10 0 -21 q7 -9 -2 -18" fill="none" stroke="#B9A48D" stroke-width="3" stroke-linecap="round"/>
+              </g>
+            </g>
+          </svg>
         </div>
-        <p class="finale__credit reveal">made with love (and a lot of missing you)<span class="finale__by"> — Hasnain</span></p>
-        <p class="finale__song reveal">♪ Behkana · Ali Tariq &amp; Harshdeep Kaur</p>
+        <p class="cake__done script" id="cakeDone" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <!-- FINALE -->
+    <section id="finale" class="finale" aria-label="Happy birthday">
+      <div class="wrap">
+        <p class="finale__date reveal" aria-hidden="true"><i></i>01 · 01<i></i></p>
+        <p class="finale__big reveal">happy 18th birthday,<br><span>Minal</span> <svg class="finale__heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.8-9.2C.6 8.2 2.6 4.6 6.1 4.6c2 0 3.6 1.1 4.4 2.6h3c.8-1.5 2.4-2.6 4.4-2.6 3.5 0 5.5 3.6 3.9 7.2C19.5 16.4 12 21 12 21z"/></svg></p>
+        <a class="btn reveal" href="https://instagram.com/freakyehasnain" target="_blank" rel="noopener">one DM away ♡</a>
+        <p class="finale__credit reveal">made with love — Hasnain</p>
+        <p class="finale__song script reveal">♪ Behkana · Ali Tariq &amp; Harshdeep Kaur</p>
       </div>
     </section>
   </main>
