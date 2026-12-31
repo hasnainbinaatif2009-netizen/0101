@@ -20,7 +20,7 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;background:var(--mango)}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
-body{position:fixed;inset:0;color:var(--ink);font:600 17px/1.4 "Baloo 2",system-ui,sans-serif;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:none}
+body{position:fixed;top:0;right:0;bottom:0;left:0;color:var(--ink);font:600 17px/1.4 "Baloo 2",system-ui,sans-serif;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:none}
 canvas{position:fixed;left:0;top:0;width:100%;height:100%;display:block;touch-action:none}
 [hidden]{display:none!important}
 h1,h2{margin:0;font-family:Shrikhand,"Baloo 2",serif;font-weight:400;line-height:.98;text-wrap:balance}
@@ -30,17 +30,18 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:none;-webkit-appea
 button:focus-visible{outline:3px solid var(--rasp);outline-offset:3px}
 
 /* `env(safe-area-inset-*)` keeps everything clear of the notch and the home bar on iPhone. */
-#title{position:fixed;left:calc(max(22px,5vw) + env(safe-area-inset-left,0px));right:calc(22px + env(safe-area-inset-right,0px));top:calc(max(26px,5dvh) + env(safe-area-inset-top,0px));width:auto;max-width:560px;transition:transform .45s cubic-bezier(.5,0,.9,.4),opacity .3s .1s}
-#title h1{font-size:clamp(36px,min(15.5vw,12dvh),108px)}
-#title p{margin-top:.7em;max-width:25ch;font-size:clamp(16px,2.4dvh,21px);line-height:1.3}
+#title{position:fixed;left:calc(max(22px,5vw) + env(safe-area-inset-left,0px));right:calc(22px + env(safe-area-inset-right,0px));top:26px;top:calc(max(26px,5vh) + env(safe-area-inset-top,0px));top:calc(max(26px,5dvh) + env(safe-area-inset-top,0px));width:auto;max-width:560px;transition:transform .45s cubic-bezier(.5,0,.9,.4),opacity .3s .1s}
+#title h1{font-size:clamp(36px,min(15.5vw,12vh),108px);font-size:clamp(36px,min(15.5vw,12dvh),108px)}
+#title p{margin-top:.7em;max-width:25ch;font-size:clamp(16px,2.4vh,21px);font-size:clamp(16px,2.4dvh,21px);line-height:1.3}
 #title .keys{font-size:16px;margin-top:.5em}
 #title.gone{transform:translateY(-110%);opacity:0;pointer-events:none}
 .go{border:3px solid var(--ink);border-radius:999px;background:var(--rasp);color:#fff;font:400 25px/1 Shrikhand,"Baloo 2",serif;padding:17px 30px 15px;transition:transform .12s}
 .go:hover{transform:rotate(-2deg) scale(1.03)}
 .go:active{transform:scale(.95)}
-#play{margin-top:24px}
+#play{display:block;width:100%;max-width:420px;margin-top:24px}
+#title .hint{width:100%;max-width:420px;margin:10px 0 0;text-align:center;font-size:15px;line-height:1.3;font-weight:600;opacity:.72}
 @media (pointer:coarse){.keys{display:none}}
-@media (max-width:640px) and (min-height:560px){#play{position:fixed;left:calc(22px + env(safe-area-inset-left,0px));right:calc(22px + env(safe-area-inset-right,0px));bottom:calc(34px + env(safe-area-inset-bottom,0px));margin:0;font-size:29px;padding:21px 20px 18px}}
+@media (max-width:640px) and (min-height:560px){#play{font-size:29px;padding:21px 20px 18px}}
 
 #hud{position:fixed;left:calc(18px + env(safe-area-inset-left,0px));top:calc(14px + env(safe-area-inset-top,0px));display:flex;align-items:center;gap:9px;padding:5px 17px 4px 12px;border:3px solid var(--ink);border-radius:999px;background:var(--vanilla);font-size:18px;font-weight:800;line-height:1.2;font-variant-numeric:tabular-nums}
 #hud svg{width:20px;height:28px;display:block}
@@ -51,7 +52,7 @@ button:focus-visible{outline:3px solid var(--rasp);outline-offset:3px}
 #mute[aria-pressed=true] .on{display:none}
 #mute[aria-pressed=false] .off{display:none}
 
-#pad{position:fixed;left:0;right:0;bottom:0;padding:0 calc(20px + env(safe-area-inset-right,0px)) calc(26px + env(safe-area-inset-bottom,0px)) calc(20px + env(safe-area-inset-left,0px));display:flex;justify-content:space-between;align-items:flex-end;pointer-events:none}
+#pad{position:fixed;left:0;right:0;top:100%;top:calc(var(--vvb,100vh));bottom:auto;transform:translateY(-100%);padding:0 calc(20px + env(safe-area-inset-right,0px)) calc(16px + env(safe-area-inset-bottom,0px)) calc(20px + env(safe-area-inset-left,0px));display:flex;justify-content:space-between;align-items:flex-end;pointer-events:none}
 #walk{display:flex;gap:10px;pointer-events:auto}
 #walk i,#jump{display:grid;place-items:center;border:3px solid var(--ink);border-radius:50%;background:var(--vanilla);transition:transform .08s,background .08s}
 #walk i{width:76px;height:76px}
@@ -59,27 +60,27 @@ button:focus-visible{outline:3px solid var(--rasp);outline-offset:3px}
 #jump{width:98px;height:98px;padding:0;pointer-events:auto;font:400 23px/1 Shrikhand,"Baloo 2",serif}
 #walk i.on,#jump.on{transform:scale(.92);background:var(--mango)}
 
-#tilt{position:fixed;right:calc(24px + env(safe-area-inset-right,0px));bottom:calc(20px + env(safe-area-inset-bottom,0px));max-width:15em;padding:9px 16px 8px;border:3px solid var(--ink);border-radius:999px;background:var(--vanilla);font-size:14px;font-weight:800;line-height:1.25;text-align:center}
+#tilt{position:fixed;right:calc(24px + env(safe-area-inset-right,0px));top:calc(var(--vvb,100vh) - 16px - env(safe-area-inset-bottom,0px));bottom:auto;transform:translateY(-100%);max-width:15em;padding:9px 16px 8px;border:3px solid var(--ink);border-radius:999px;background:var(--vanilla);font-size:14px;font-weight:800;line-height:1.25;text-align:center}
 
-#wish{position:fixed;left:0;right:0;top:calc(max(76px,10dvh) + env(safe-area-inset-top,0px));text-align:center;color:var(--vanilla);padding:0 calc(28px + env(safe-area-inset-right,0px)) 0 calc(28px + env(safe-area-inset-left,0px))}
-#wish h2{font-size:clamp(28px,min(8.4vw,7dvh),52px)}
+#wish{position:fixed;left:0;right:0;top:calc(max(76px,10vh) + env(safe-area-inset-top,0px));top:calc(max(76px,10dvh) + env(safe-area-inset-top,0px));text-align:center;pointer-events:none;color:var(--vanilla);padding:0 calc(28px + env(safe-area-inset-right,0px)) 0 calc(28px + env(safe-area-inset-left,0px))}
+#wish h2{font-size:clamp(28px,min(8.4vw,7vh),52px);font-size:clamp(28px,min(8.4vw,7dvh),52px)}
 #end{position:fixed;color:var(--ink);pointer-events:none}
-#end h2{font-size:clamp(36px,min(12.4vw,10.5dvh),92px)}
+#end h2{font-size:clamp(36px,min(12.4vw,10.5vh),92px);font-size:clamp(36px,min(12.4vw,10.5dvh),92px)}
 #end button{pointer-events:auto}
 #end .stats{font-size:16.5px;line-height:1.3;text-wrap:balance}
 .pop{animation:pop .55s cubic-bezier(.2,1.7,.4,1) both}
 @keyframes pop{from{transform:scale(.3) rotate(-6deg);opacity:0}}
 @media (orientation:portrait){
-  #end{inset:0;text-align:center}
-  #end h2{position:absolute;left:calc(18px + env(safe-area-inset-left,0px));right:calc(18px + env(safe-area-inset-right,0px));top:calc(max(62px,7dvh) + env(safe-area-inset-top,0px));font-size:clamp(34px,min(12.4vw,5.6dvh),92px)}
-  #end .foot{position:absolute;left:calc(18px + env(safe-area-inset-left,0px));right:calc(18px + env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));display:grid;gap:9px;justify-items:center}
+  #end{top:0;right:0;bottom:0;left:0;text-align:center}
+  #end h2{position:absolute;left:calc(18px + env(safe-area-inset-left,0px));right:calc(18px + env(safe-area-inset-right,0px));top:calc(max(62px,7vh) + env(safe-area-inset-top,0px));top:calc(max(62px,7dvh) + env(safe-area-inset-top,0px));font-size:clamp(34px,min(12.4vw,5.6vh),92px);font-size:clamp(34px,min(12.4vw,5.6dvh),92px)}
+  #end .foot{position:absolute;left:calc(18px + env(safe-area-inset-left,0px));right:calc(18px + env(safe-area-inset-right,0px));top:calc(var(--vvb,100vh) - 16px - env(safe-area-inset-bottom,0px));bottom:auto;transform:translateY(-100%);display:grid;gap:9px;justify-items:center}
   #end .go{padding:14px 28px 12px;font-size:23px}
 }
 @media (orientation:landscape){
-  #end{left:calc(max(24px,6vw) + env(safe-area-inset-left,0px));top:50%;translate:0 -50%;width:46vw;display:grid;gap:22px;justify-items:start}
+  #end{left:calc(max(24px,6vw) + env(safe-area-inset-left,0px));top:50%;transform:translateY(-50%);width:46vw;display:grid;gap:22px;justify-items:start}
   #end .foot{display:grid;gap:18px;justify-items:start}
-  #end .stats{font-size:clamp(16.5px,2.4dvh,21px)}
-  #wish{right:auto;left:calc(max(24px,6vw) + env(safe-area-inset-left,0px));width:42vw;padding:0;text-align:left;top:calc(36dvh + env(safe-area-inset-top,0px))}
+  #end .stats{font-size:clamp(16.5px,2.4vh,21px);font-size:clamp(16.5px,2.4dvh,21px)}
+  #wish{right:auto;left:calc(max(24px,6vw) + env(safe-area-inset-left,0px));width:42vw;padding:0;text-align:left;top:calc(36vh + env(safe-area-inset-top,0px));top:calc(36dvh + env(safe-area-inset-top,0px))}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -89,7 +90,8 @@ button:focus-visible{outline:3px solid var(--rasp);outline-offset:3px}
 
 <section id="title">
   <h1><span>i know</span> <span>you love</span> <span>ice cream,</span> <span>minal</span></h1>
-  <button id="play" class="go">go get them</button>
+  <button id="play" class="go" type="button">go get them</button>
+  <p class="hint">tap anywhere to start</p>
 </section>
 
 <div id="hud" hidden>
@@ -194,7 +196,7 @@ function stamp(f,r,sticker){
   if(!s){const m=r*1.5+2,cv=document.createElement('canvas');cv.width=cv.height=Math.ceil(m*2*stampScale);const old=g;g=cv.getContext('2d');g.scale(stampScale,stampScale);g.translate(m,m);paintScoop(f,r,sticker);g=old;s=stamps[key]={cv,m}}
   return s;
 }
-function scoop(f,x,y,r,o={}){const s=stamp(f,r,o.sticker);g.save();g.translate(x,y);if(o.rot)g.rotate(o.rot);g.scale(o.sx??1,o.sy??1);g.drawImage(s.cv,-s.m,-s.m,s.m*2,s.m*2);g.restore()}
+function scoop(f,x,y,r,o={}){const s=stamp(f,r,o.sticker);g.save();g.translate(x,y);if(o.rot)g.rotate(o.rot);g.scale(o.sx==null?1:o.sx,o.sy==null?1:o.sy);g.drawImage(s.cv,-s.m,-s.m,s.m*2,s.m*2);g.restore()}
 
 /* ---------- cones, waffles, sprinkles ---------- */
 function waffle(x,y,w,h,step=9){g.strokeStyle=C.waferDk;g.lineWidth=1.7;g.beginPath();for(let i=-h;i<w+h;i+=step){g.moveTo(x+i,y);g.lineTo(x+i+h,y+h);g.moveTo(x+i+h,y);g.lineTo(x+i,y+h)}g.stroke()}
@@ -302,7 +304,7 @@ function gullHead(x,y,t){ // the server, looking innocent
 
 /* ---------- platforms ---------- */
 function drawPlatform(p,t){
-  const {x,w}=p,y=-p.alt+(p.dip||0),k=p.pop??1;if(k<=0)return;
+  const {x,w}=p,y=-p.alt+(p.dip||0),k=p.pop==null?1:p.pop;if(k<=0)return;
   g.save();g.translate(x+w/2,y+8);g.scale(k,k);g.translate(-w/2,-8);
   if(p.kind==='wafer'||p.kind==='jelly'){
     rr(0,2,w,15,4);g.fillStyle=C.wafer;g.fill();clipped(()=>{waffle(0,2,w,15,8.5);g.fillStyle='#a75d1d40';g.fillRect(0,12,w,6)});rr(0,2,w,15,4);ink(null,3);
@@ -391,25 +393,29 @@ const TUNE=[[72,.75],[72,.25],[74,1],[72,1],[77,1],[76,2],[72,.75],[72,.25],[74,
 const SILENT_WAV='data:audio/wav;base64,UklGRmQGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YUAGAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA';
 const sound={
   ac:null,out:null,music:null,laughBuf:null,last:null,muted:false,timer:0,next:0,beat:0,silent:null,
-  wake(on){try{if(!this.silent)return;if(on)this.silent.play().catch(()=>{});else this.silent.pause()}catch{}},
-  resume(){try{if(this.ac&&this.ac.state!=='running')this.ac.resume?.();if(!document.hidden)this.wake(true)}catch{}},
+  wake(on){try{if(!this.silent)return;if(on){const p=this.silent.play();if(p&&p.catch)p.catch(function(){})}else this.silent.pause()}catch(err){}},
+  resume(){try{if(this.ac&&this.ac.state!=='running'&&this.ac.resume)this.ac.resume();if(!document.hidden)this.wake(true)}catch(err){}},
   start(){
     if(this.ac){this.resume();return}
-    try{navigator.audioSession&&(navigator.audioSession.type='playback')}catch{}
+    try{navigator.audioSession&&(navigator.audioSession.type='playback')}catch(err){}
     // iPhone X stops at iOS 16, which ignores navigator.audioSession and mutes Web Audio whenever the
     // side switch is on silent. A near-silent looping <audio> keeps Safari on its playback channel.
-    if(!this.silent){try{const a=this.silent=new Audio(SILENT_WAV);a.loop=true;a.volume=.01;a.setAttribute('playsinline','');this.wake(true)}catch{}}
-    try{this.ac=new (window.AudioContext||window.webkitAudioContext)()}catch{return}
-    const ac=this.ac;this.out=ac.createGain();this.out.gain.value=this.muted?0:1;const lim=ac.createDynamicsCompressor();this.out.connect(lim).connect(ac.destination);
-    this.music=ac.createGain();this.music.gain.value=.5;this.music.connect(this.out);
-    const raw=atob(LAUGH_SRC.split(',')[1]),buf=new Uint8Array(raw.length);for(let i=0;i<raw.length;i++)buf[i]=raw.charCodeAt(i);
-    ac.decodeAudioData(buf.buffer,b=>{this.laughBuf=b},()=>{});ac.resume?.();
+    try{if(!this.silent){const a=this.silent=new Audio(SILENT_WAV);a.loop=true;a.volume=.01;a.setAttribute('playsinline','');this.wake(true)}}catch(err){}
+    try{
+      const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+      const ac=new AC(),out=ac.createGain(),lim=ac.createDynamicsCompressor(),music=ac.createGain();
+      out.gain.value=this.muted?0:1;out.connect(lim);lim.connect(ac.destination);
+      music.gain.value=.5;music.connect(out);
+      this.out=out;this.music=music;this.ac=ac;
+      try{const raw=atob(LAUGH_SRC.split(',')[1]),buf=new Uint8Array(raw.length);for(let i=0;i<raw.length;i++)buf[i]=raw.charCodeAt(i);ac.decodeAudioData(buf.buffer,b=>{this.laughBuf=b},function(){})}catch(err){}
+      if(ac.resume)ac.resume();
+    }catch(err){this.ac=null;this.out=null;this.music=null}
   },
-  mute(m){this.muted=m;if(this.ac)this.out.gain.setTargetAtTime(m?0:1,this.ac.currentTime,.02)},
-  tone({f,to,type='sine',v=.15,d=.15,at=0,a=.004,bus}){const ac=this.ac;if(!ac)return;const t=ac.currentTime+at,o=ac.createOscillator(),e=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(to)o.frequency.exponentialRampToValueAtTime(to,t+d);e.gain.setValueAtTime(.0001,t);e.gain.exponentialRampToValueAtTime(v,t+a);e.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(e).connect(bus||this.out);o.start(t);o.stop(t+d+.03)},
+  mute(m){this.muted=m;try{if(this.ac&&this.out)this.out.gain.setTargetAtTime(m?0:1,this.ac.currentTime,.02)}catch(err){}},
+  tone(o){try{const f=o.f,to=o.to,type=o.type||'sine',v=o.v==null?.15:o.v,d=o.d==null?.15:o.d,at=o.at||0,a=o.a==null?.004:o.a,bus=o.bus;const ac=this.ac;if(!ac||!this.out)return;const t=ac.currentTime+at,osc=ac.createOscillator(),e=ac.createGain();osc.type=type;osc.frequency.setValueAtTime(f,t);if(to)osc.frequency.exponentialRampToValueAtTime(to,t+d);e.gain.setValueAtTime(.0001,t);e.gain.exponentialRampToValueAtTime(v,t+a);e.gain.exponentialRampToValueAtTime(.0001,t+d);osc.connect(e).connect(bus||this.out);osc.start(t);osc.stop(t+d+.03)}catch(err){}},
   // The tinny chime of an ice cream van.
   chime(m,{v=.13,at=0,d=.75,bus}={}){const f=hz(m);this.tone({f,v,d,at,bus});this.tone({f:f*2,v:v*.35,d:d*.55,at,bus});this.tone({f:f*5.4,v:v*.13,d:.09,at,bus})},
-  laugh(rate=1,v=1,at=0){const ac=this.ac;if(!ac||!this.laughBuf)return;const t=ac.currentTime+at,s=ac.createBufferSource(),e=ac.createGain();s.buffer=this.laughBuf;s.playbackRate.value=rate;e.gain.value=v;s.connect(e).connect(this.out);if(this.last&&!at){try{this.last.e.gain.setTargetAtTime(0,t,.03)}catch{}}s.start(t);if(!at)this.last={e}},
+  laugh(rate=1,v=1,at=0){const ac=this.ac;if(!ac||!this.laughBuf)return;const t=ac.currentTime+at,s=ac.createBufferSource(),e=ac.createGain();s.buffer=this.laughBuf;s.playbackRate.value=rate;e.gain.value=v;s.connect(e).connect(this.out);if(this.last&&!at){try{this.last.e.gain.setTargetAtTime(0,t,.03)}catch(e){}}s.start(t);if(!at)this.last={e}},
   jump(n){this.tone({f:n?430:300,to:n?820:560,type:'triangle',v:.16,d:.14})},
   land(){this.tone({f:150,to:70,v:.16,d:.09})},
   plop(n){this.tone({f:210+n*16,to:120+n*10,v:.26,d:.13});this.tone({f:520+n*30,to:900+n*30,v:.05,d:.07,at:.04})},
@@ -423,7 +429,7 @@ const sound={
   waltz(on){clearInterval(this.timer);if(!on||!this.ac)return;const ac=this.ac,beat=.46,bars=[[53,69,72],[53,69,72],[48,67,70],[48,67,70],[48,67,70],[48,67,70],[53,69,72],[53,69,72]];this.next=ac.currentTime+.1;this.beat=0;
     this.timer=setInterval(()=>{if(ac.currentTime>this.next+1)this.next=ac.currentTime+.05;while(this.next<ac.currentTime+.35){const bar=bars[Math.floor(this.beat/3)%8],k=this.beat%3,at=this.next-ac.currentTime;if(k===0)this.tone({f:hz(bar[0]),type:'triangle',v:.13,d:.4,at,bus:this.music});else for(const m of bar.slice(1))this.tone({f:hz(m-12),type:'triangle',v:.045,d:.22,at,bus:this.music});this.next+=beat;this.beat++}},90)},
   // The whole tune, calling back on each note so the scoops can dance to it.
-  tune(cb){const b=.44,ac=this.ac,bus=ac?.createGain();bus?.connect(this.out);let at=.05;const ids=[];TUNE.forEach(([m,len],i)=>{this.chime(m,{at,v:.17,d:1,bus});this.tone({f:hz(m-24),type:'triangle',v:.07,d:.4,at,bus});ids.push(setTimeout(()=>cb(i),at*1000));at+=len*b});ids.push(setTimeout(()=>cb(-1),at*1000));return ()=>{ids.forEach(clearTimeout);bus?.gain.setTargetAtTime(0,ac.currentTime,.05)}}
+  tune(cb){const b=.44,ac=this.ac;if(!ac||!this.out)return function(){};const bus=ac.createGain();bus.connect(this.out);let at=.05;const ids=[];TUNE.forEach(([m,len],i)=>{this.chime(m,{at,v:.17,d:1,bus});this.tone({f:hz(m-24),type:'triangle',v:.07,d:.4,at,bus});ids.push(setTimeout(()=>cb(i),at*1000));at+=len*b});ids.push(setTimeout(()=>cb(-1),at*1000));return ()=>{ids.forEach(clearTimeout);try{bus.gain.setTargetAtTime(0,ac.currentTime,.05)}catch(err){}}}
 };
 
 /* ---------- the level. x runs 0 to 420, alt is height above the beach ---------- */
@@ -444,14 +450,18 @@ const SPOTS=[[158,0],[204,0],[326,104],[72,190],[272,283],[88,378],[52,585],[346
 const SIGNS=[{t:'lollies melt',x:366,alt:378,rot:.04},{t:'mind the gull',x:248,alt:870,rot:-.05}];
 const TRAILS=[[98,95,98,240,0],[156,250,232,340,24],[214,560,214,665,0],[150,730,72,840,26],[330,880,250,930,18],[211,1130,211,1260,0],[60,1320,190,1400,30],[90,1560,90,1680,0],[330,1790,170,1860,30],[60,2070,170,2170,30]];
 
-let state='title',time=0,seconds=0,player,plats,scoops,tower,dots,gull,parts,words,stuck,noteIndex,reveal,freeze,laughT,stolen,held={l:false,r:false,j:false},jumpBuf=0,tuneStop=null,cam={y:0},view={},touch=matchMedia('(pointer:coarse)').matches,arrowT=0,wipe=null,fin=null,best=null;
-try{best=+localStorage.getItem('minal-best')||null}catch{}
+let state='title',time=0,seconds=0,player,plats,scoops,tower,dots,gull,parts,words,stuck,noteIndex,reveal,freeze,laughT,stolen,held={l:false,r:false,j:false},jumpBuf=0,tuneStop=null,cam={y:0},view={},touch=false,arrowT=0,wipe=null,fin=null,best=null;
+try{touch=!!(window.matchMedia&&matchMedia('(pointer:coarse)').matches)}catch(e){}
+try{best=+localStorage.getItem('minal-best')||null}catch(e){}
 const $=s=>document.querySelector(s), ui={title:$('#title'),hud:$('#hud'),n:$('#n'),pad:$('#pad'),walk:$('#walk'),jump:$('#jump'),tilt:$('#tilt'),wish:$('#wish'),end:$('#end')};
 
 function resize(){
   // On iPhone the visible area (innerHeight / visualViewport) is smaller than 100vh while
-  // Safari's bars are showing, so the canvas is sized from the visible viewport directly.
+  // Safari's bars are showing, so the canvas and the bottom controls follow the visible viewport.
   const vv=window.visualViewport,w=Math.max(1,Math.round(vv?vv.width:innerWidth)),h=Math.max(1,Math.round(vv?vv.height:innerHeight));
+  const vt=(vv&&vv.offsetTop)?Math.max(0,Math.round(vv.offsetTop)):0;
+  const root=document.documentElement.style;
+  root.setProperty('--vvh',h+'px');root.setProperty('--vvt',vt+'px');root.setProperty('--vvb',(vt+h)+'px');
   canvas.style.width=w+'px';canvas.style.height=h+'px';
   const dpr=Math.min(window.devicePixelRatio||1,2);canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
   const s=Math.min(w/W,h/620);view={w:w/s,h:h/s,s,px:s*dpr,cssW:w,cssH:h};stampScale=Math.min(view.px,4);stamps={};
@@ -459,10 +469,10 @@ function resize(){
   ui.tilt.hidden=!(state==='title'&&touch&&w>h&&h<440);
 }
 function reset(){
-  plats=LEVEL.map(([kind,x,alt,w,o],i)=>({kind,x,x0:x,alt,w,i,dip:0,dv:0,melt:0,gone:0,squash:0,sv:0,pop:1,...o}));
+  plats=LEVEL.map(([kind,x,alt,w,o],i)=>Object.assign({kind,x,x0:x,alt,w,i,dip:0,dv:0,melt:0,gone:0,squash:0,sv:0,pop:1},o));
   let c=0;for(const p of plats)if(p.kind==='lolly')[p.c1,p.c2,p.c3]=LOLLY[c++%4];
   scoops=SPOTS.map(([x,a],f)=>{const on=x==='m'?plats.find(p=>p.alt===a):null;return {f,x:on?on.x+on.w/2:x,alt:a+25,on,got:false,pop:1}});
-  dots=TRAILS.flatMap(([x1,a1,x2,a2,h],k)=>[0,1,2,3,4].map(i=>{const u=i/4;return {x:lerp(x1,x2,u),y:-(lerp(a1,a2,u)+Math.sin(u*Math.PI)*h),c:SPRINKLE[(i+k)%6],rot:i*1.1+k,got:false}}));
+  dots=TRAILS.reduce((acc,[x1,a1,x2,a2,h],k)=>acc.concat([0,1,2,3,4].map(i=>{const u=i/4;return {x:lerp(x1,x2,u),y:-(lerp(a1,a2,u)+Math.sin(u*Math.PI)*h),c:SPRINKLE[(i+k)%6],rot:i*1.1+k,got:false}})),[]);
   player={x:112,y:0,vx:0,vy:0,on:plats[0],coyote:0,jumps:0,sx:1,sy:1,ssv:0,look:.4,step:0,blink:0,nextBlink:2,mood:-1};
   tower=[];parts=[];words=[];stuck=[];noteIndex=0;freeze=0;laughT=0;stolen=0;seconds=0;
   gull={x:-60,y:-760,vx:0,vy:0,st:'away',t:4,cool:3,flap:0,dir:1,rot:0,scoop:null};
@@ -472,6 +482,8 @@ function camTarget(){const f=lerp(.6,.7,tower.length/18);return clamp(player.y-v
 
 /* ---------- input ---------- */
 function press(){jumpBuf=.13;held.j=true}
+function hasTouch(){try{return touch||(window.matchMedia&&(matchMedia('(pointer:coarse)').matches||(navigator.maxTouchPoints>0&&matchMedia('(hover:none)').matches)))}catch(e){return touch}}
+function blurActive(){try{if(document.activeElement&&document.activeElement.blur)document.activeElement.blur()}catch(e){}}
 const KEY={ArrowLeft:'l',a:'l',A:'l',ArrowRight:'r',d:'r',D:'r'};
 addEventListener('keydown',e=>{
   if(e.metaKey||e.ctrlKey||e.altKey)return;const k=e.key,jump=k===' '||k==='ArrowUp'||k==='w'||k==='W';
@@ -483,40 +495,71 @@ addEventListener('keydown',e=>{
 addEventListener('keyup',e=>{const k=e.key;if(KEY[k])held[KEY[k]]=false;if(k===' '||k==='ArrowUp'||k==='w'||k==='W')held.j=false});
 let walkPtr=null,jumpPtr=null;
 const letGo=()=>{held.l=held.r=held.j=false;walkPtr=jumpPtr=null;walkShow();ui.jump.classList.remove('on')};
-addEventListener('blur',letGo);document.addEventListener('visibilitychange',()=>{letGo();if(document.hidden){sound.ac?.suspend?.();sound.wake(false)}else sound.resume()});
+addEventListener('blur',letGo);
+document.addEventListener('visibilitychange',()=>{letGo();if(document.hidden){try{if(sound.ac&&sound.ac.suspend)sound.ac.suspend()}catch(err){}sound.wake(false)}else sound.resume()});
 document.addEventListener('contextmenu',e=>e.preventDefault());
 // One thumb can slide between left and right without lifting, and a second finger can jump.
 function walkShow(){ui.walk.children[0].classList.toggle('on',held.l);ui.walk.children[1].classList.toggle('on',held.r)}
 function walkAt(e){const b=ui.walk.getBoundingClientRect();held.l=e.clientX<b.left+b.width/2;held.r=!held.l;walkShow()}
-function grab(el,e){try{el.setPointerCapture(e.pointerId)}catch{}}
+function grab(el,e){try{if(el.setPointerCapture&&e.pointerId!=null)el.setPointerCapture(e.pointerId)}catch(err){}}
 function releasePtr(e){
   if(e.pointerId===walkPtr){walkPtr=null;held.l=held.r=false;walkShow()}
   else if(e.pointerId===jumpPtr){jumpPtr=null;held.j=false;ui.jump.classList.remove('on')}
 }
-ui.walk.addEventListener('pointerdown',e=>{e.preventDefault();if(walkPtr!==null)return;walkPtr=e.pointerId;grab(ui.walk,e);sound.resume();walkAt(e)});
-ui.walk.addEventListener('pointermove',e=>{if(e.pointerId===walkPtr)walkAt(e)});
-ui.jump.addEventListener('pointerdown',e=>{e.preventDefault();if(jumpPtr!==null)return;jumpPtr=e.pointerId;grab(ui.jump,e);sound.resume();ui.jump.classList.add('on');press()});
-for(const n of ['pointerup','pointercancel','lostpointercapture']){ui.walk.addEventListener(n,releasePtr);ui.jump.addEventListener(n,releasePtr)}
+if(window.PointerEvent){
+  ui.walk.addEventListener('pointerdown',e=>{e.preventDefault();if(walkPtr!==null)return;walkPtr=e.pointerId;grab(ui.walk,e);sound.resume();walkAt(e)});
+  ui.walk.addEventListener('pointermove',e=>{if(e.pointerId===walkPtr)walkAt(e)});
+  ui.jump.addEventListener('pointerdown',e=>{e.preventDefault();if(jumpPtr!==null)return;jumpPtr=e.pointerId;grab(ui.jump,e);sound.resume();ui.jump.classList.add('on');press()});
+  for(const n of ['pointerup','pointercancel','lostpointercapture']){ui.walk.addEventListener(n,releasePtr);ui.jump.addEventListener(n,releasePtr)}
+}else{
+  // iPhone on iOS 12 has no Pointer Events: same controls, one layer lower.
+  ui.walk.addEventListener('touchstart',e=>{e.preventDefault();if(walkPtr!==null)return;const t=e.changedTouches[0];walkPtr=t.identifier;sound.resume();walkAt(t)},{passive:false});
+  ui.walk.addEventListener('touchmove',e=>{for(let i=0;i<e.changedTouches.length;i++){const t=e.changedTouches[i];if(t.identifier===walkPtr){e.preventDefault();walkAt(t)}}},{passive:false});
+  ui.jump.addEventListener('touchstart',e=>{e.preventDefault();if(jumpPtr!==null)return;const t=e.changedTouches[0];jumpPtr=t.identifier;sound.resume();ui.jump.classList.add('on');press()},{passive:false});
+  const endTouch=e=>{for(let i=0;i<e.changedTouches.length;i++){const t=e.changedTouches[i];if(t.identifier===walkPtr){walkPtr=null;held.l=held.r=false;walkShow()}else if(t.identifier===jumpPtr){jumpPtr=null;held.j=false;ui.jump.classList.remove('on')}}};
+  for(const n of ['touchend','touchcancel']){ui.walk.addEventListener(n,endTouch);ui.jump.addEventListener(n,endTouch)}
+}
 addEventListener('touchstart',()=>{sound.resume();if(!touch){touch=true;if(state==='play')ui.pad.hidden=false;resize()}},{passive:true});
 document.addEventListener('gesturestart',e=>e.preventDefault());
 function toggleMute(){const b=$('#mute'),m=!sound.muted;sound.resume();sound.mute(m);b.setAttribute('aria-pressed',m);b.setAttribute('aria-label',m?'Turn sound on':'Mute sound')}
 $('#mute').addEventListener('click',toggleMute);
 $('#play').addEventListener('click',begin);
 $('#again').addEventListener('click',restart);
-canvas.addEventListener('pointerdown',e=>{if(state==='finale'){canvas.setPointerCapture(e.pointerId);finTap(e,true)}});
-canvas.addEventListener('pointermove',e=>{if(state==='finale'&&e.buttons)finTap(e,false)});
+if(window.PointerEvent){
+  canvas.addEventListener('pointerdown',e=>{if(state==='title'){begin();return}if(state==='finale'){grab(canvas,e);finTap(e,true)}});
+  canvas.addEventListener('pointermove',e=>{if(state==='finale'&&e.buttons)finTap(e,false)});
+}else{
+  canvas.addEventListener('touchstart',e=>{if(state==='title'){e.preventDefault();begin();return}if(state==='finale')finTap(e.changedTouches[0],true)},{passive:false});
+  canvas.addEventListener('touchmove',e=>{if(state==='finale')finTap(e.changedTouches[0],false)},{passive:true});
+}
+// The whole title screen is one big "start" button: any tap except on mute starts the game.
+function titleTap(e){if(state!=='title')return;const t=e.target;if(t&&t.closest&&t.closest('#mute'))return;begin()}
+document.addEventListener('pointerup',titleTap);
+document.addEventListener('touchend',titleTap,{passive:true});
+document.addEventListener('click',titleTap);
 
-function begin(){if(state!=='title')return;sound.start();state='play';reveal=0;ui.title.classList.add('gone');ui.tilt.hidden=true;setTimeout(()=>ui.title.hidden=true,500);ui.hud.hidden=false;ui.pad.hidden=!touch;document.activeElement?.blur?.();sound.waltz(true);sound.whoosh()}
-function restart(){if(wipe)return;tuneStop?.();tuneStop=null;startWipe(C.mango,()=>{ui.end.hidden=ui.wish.hidden=true;ui.hud.hidden=false;ui.pad.hidden=!touch;state='play';reset();cam.y=camTarget();document.activeElement?.blur?.();sound.waltz(true)})}
+function begin(){
+  if(state!=='title')return;
+  // Leave the title FIRST so nothing audio-related can ever leave the game stuck on it.
+  state='play';reveal=0;
+  ui.title.classList.add('gone');ui.tilt.hidden=true;setTimeout(()=>{ui.title.hidden=true},500);
+  if(!touch&&hasTouch())touch=true;
+  ui.hud.hidden=false;ui.pad.hidden=!touch;
+  blurActive();
+  try{sound.start()}catch(err){}
+  try{sound.waltz(true)}catch(err){}
+  try{sound.whoosh()}catch(err){}
+}
+function restart(){if(wipe)return;if(tuneStop){try{tuneStop()}catch(err){}tuneStop=null}startWipe(C.mango,()=>{ui.end.hidden=ui.wish.hidden=true;ui.hud.hidden=false;ui.pad.hidden=!touch;state='play';reset();cam.y=camTarget();blurActive();try{sound.waltz(true)}catch(err){}})}
 function startWipe(col,mid){sound.whoosh();if(CALM){mid();return}wipe={t:0,col,mid,done:false}}
 
 /* ---------- juice ---------- */
-function burst(x,y,n,o={}){if(CALM)n=Math.ceil(n/3);for(let i=0;i<n;i++){const a=o.a??Math.random()*TAU,s=(o.s||170)*(.35+Math.random()*.8),sp=o.spread??0;const b=a+(Math.random()-.5)*sp;parts.push({x,y,vx:Math.cos(b)*s,vy:Math.sin(b)*s-(o.up||0),g:o.g??520,life:(o.life||.8)*(.6+Math.random()*.6),t:0,c:o.c||SPRINKLE[i%6],rot:Math.random()*6,vr:(Math.random()-.5)*14,k:o.k||'sprinkle',r:o.r||3})}if(parts.length>320)parts.splice(0,parts.length-320)}
+function burst(x,y,n,o={}){if(CALM)n=Math.ceil(n/3);for(let i=0;i<n;i++){const a=o.a==null?Math.random()*TAU:o.a,s=(o.s||170)*(.35+Math.random()*.8),sp=o.spread==null?0:o.spread;const b=a+(Math.random()-.5)*sp;parts.push({x,y,vx:Math.cos(b)*s,vy:Math.sin(b)*s-(o.up||0),g:o.g==null?520:o.g,life:(o.life||.8)*(.6+Math.random()*.6),t:0,c:o.c||SPRINKLE[i%6],rot:Math.random()*6,vr:(Math.random()-.5)*14,k:o.k||'sprinkle',r:o.r||3})}if(parts.length>320)parts.splice(0,parts.length-320)}
 function say(t,x,y,o={}){const size=o.size||21,half=t.length*size*.29+8,out=(view.w-W)/2;for(const w of words)w.life=Math.min(w.life,w.age+.18);words.push({t,x:clamp(x,half-out,W-half+out),y,life:o.life||1.05,age:0,size,c:o.c||'#fff'})}
 function squish(v){player.ssv+=v}
 
 /* ---------- the tower ---------- */
-function towerBase(){return {x:player.x,y:player.y+(player.on?.dip||0)-38*player.sy-24,vx:player.vx}}
+function towerBase(){return {x:player.x,y:player.y+((player.on&&player.on.dip)||0)-38*player.sy-24,vx:player.vx}}
 function addScoop(f,x,y){const b=towerBase(),top=tower[tower.length-1];tower.push({f,x:top?top.x:b.x,y:top?top.y-SP:b.y,vx:player.vx,from:{x,y},join:0,sq:0,sqv:0})}
 function stepTower(dt){
   const b=towerBase();let px=b.x,pv=b.vx,y=b.y;
@@ -618,9 +661,9 @@ function drawWorld(){
   for(const d of dots)if(!d.got&&d.y>y0-20&&d.y<y1+20&&shown(-d.y)>0)sprinkle(d.x,d.y+Math.sin(time*3+d.rot)*2.5,d.rot+Math.sin(time*2+d.rot)*.3,d.c,14*shown(-d.y),6.5*shown(-d.y),2.2);
   for(const s of scoops)if(!s.got&&seen(s.alt)){const k=shown(s.alt);if(k<=0)continue;const bob=Math.sin(time*2.6+s.f*1.3);scoop(s.f,s.x,-s.alt-3+bob*3,17,{sticker:true,rot:bob*.09,sx:k,sy:k})}
   drawTower();
-  drawBlob(p.x,p.y+(p.on?.dip||0),{sx:p.sx,sy:p.sy,look:p.look,mood:p.mood,laugh:Math.max(0,laughT),blink:p.blink,step:p.step,air:!p.on});
+  drawBlob(p.x,p.y+((p.on&&p.on.dip)||0),{sx:p.sx,sy:p.sy,look:p.look,mood:p.mood,laugh:Math.max(0,laughT),blink:p.blink,step:p.step,air:!p.on});
   if(!tower.length&&(state==='title'||seconds<4))bubble(p.x,p.y-78,'no ice cream :(');
-  if(p.on?.kind==='moon'&&tower.length<18&&!gull.scoop){const n=18-tower.length;if(scoops.some(s=>!s.got)&&p.y<0)bubble(clamp(p.x,120,300),p.y-74-tower.length*SP,n===1?'one still missing':n+' still down there')}
+  if(p.on&&p.on.kind==='moon'&&tower.length<18&&!gull.scoop){const n=18-tower.length;if(scoops.some(s=>!s.got)&&p.y<0)bubble(clamp(p.x,120,300),p.y-74-tower.length*SP,n===1?'one still missing':n+' still down there')}
   if(gull.st!=='away'){drawGull(gull.x,gull.y,{dir:gull.dir,flap:gull.flap,rot:gull.rot,dizzy:gull.st==='bonk'});if(gull.scoop)scoop(gull.scoop.f,gull.x+gull.dir*33,gull.y+4,13)}
   drawParts(parts);
   for(const w of words){const k=backOut(w.age*7),f=clamp((w.life-w.age)*5,0,1);g.save();g.globalAlpha=f;g.translate(w.x,w.y-w.age*26);g.rotate(-.05);g.scale(k,k);outlined(w.t,0,0,w.size,w.c);g.restore()}
@@ -667,7 +710,7 @@ function party(){
   const f=fin;f.st='party';f.t2=0;f.dark=0;f.rings=[C.rasp,C.mango,C.mint,C.vanilla,C.straw].map((c,i)=>({c,t:-i*.17}));ui.wish.hidden=true;f.giggle=2;
   sprayAt(f.L.cx,f.L.top-20,90);sound.laugh(1);sound.laugh(1.15,.7,.5);
   const m=Math.floor(seconds/60),s=Math.floor(seconds%60),clock=m?`${m}\u00a0min ${s}\u00a0s`:`${s}\u00a0seconds`,quick=best&&seconds<best;
-  if(!best||seconds<best){best=seconds;try{localStorage.setItem('minal-best',Math.round(seconds))}catch{}}
+  if(!best||seconds<best){best=seconds;try{localStorage.setItem('minal-best',Math.round(seconds))}catch(e){}}
   const sp=stuck.length;$('#end .stats').textContent=`18 scoops${sp?` and ${sp} sprinkle${sp>1?'s':''}`:''} in ${clock}${quick?', your fastest yet':''}. ${touch?'run a finger':'now drag'} up the tower.`;
   setTimeout(()=>{if(fin===f)ui.end.hidden=false},700);
   setTimeout(()=>{if(fin===f)tuneStop=sound.tune(i=>{if(fin!==f)return;if(i<0){sound.laugh(1);f.giggle=1.2;sprayAt(f.L.cx,f.L.top,60);for(let k=0;k<18;k++)setTimeout(()=>fin===f&&kick(k,6),k*35);return}const n=TUNE[i][0]-72;kick(clamp(Math.round(n*1.4),0,17),6);sprayAt(f.L.cx,f.L.tw[clamp(Math.round(n*1.4),0,17)].y,4)})},1100);
@@ -713,7 +756,15 @@ addEventListener('resize',resize);
 // iOS reports the new size late after a rotation and again once Safari's bars settle.
 addEventListener('orientationchange',()=>{resize();setTimeout(resize,120);setTimeout(resize,450)});
 if(window.visualViewport){visualViewport.addEventListener('resize',resize);visualViewport.addEventListener('scroll',resize)}
-Promise.race([Promise.all(['400 20px Shrikhand','800 16px "Baloo 2"'].map(f=>document.fonts.load(f))),new Promise(r=>setTimeout(r,1500))]).finally(()=>{resize();reset();cam.y=camTarget();requestAnimationFrame(t=>{prev=t;loop(t)})});
+let booted=false;
+function boot(){if(booted)return;booted=true;try{resize()}catch(err){}try{reset();cam.y=camTarget()}catch(err){}requestAnimationFrame(function(t){prev=t;loop(t)})}
+try{
+  if(document.fonts&&document.fonts.load){
+    const fonts=['400 20px Shrikhand','800 16px "Baloo 2"'].map(function(f){return document.fonts.load(f)});
+    Promise.race([Promise.all(fonts),new Promise(function(r){setTimeout(r,1500)})]).then(boot,boot);
+    setTimeout(boot,1700);
+  }else boot();
+}catch(err){boot()}
 
 }
 </script>
